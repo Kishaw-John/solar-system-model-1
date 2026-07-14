@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>太阳系手势交互模型</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="solar-canvas" aria-label="太阳系 3D 模型"></canvas>
+
+      <header class="hud hud-left">
+        <h1>太阳系手势交互模型</h1>
+        <div class="status-grid">
+          <span>当前模式</span><strong id="mode-label">全景模式</strong>
+          <span>控制方式</span><strong id="control-label">鼠标</strong>
+        </div>
+      </header>
+
+      <nav class="hud hud-actions" aria-label="控制按钮">
+        <button id="gesture-toggle" type="button">启用手势控制</button>
+        <button id="camera-preview-toggle" type="button">隐藏摄像头</button>
+        <button id="orbit-toggle" type="button">暂停公转</button>
+        <button id="reset-view" type="button">重置视角</button>
+        <button id="overview" type="button">返回全景</button>
+      </nav>
+
+      <aside class="hud help-panel">
+        <p>张开手掌移动：旋转</p>
+        <p>双手距离变化：缩放</p>
+        <p>食指指向并捏合：选择星球</p>
+        <p>握拳：返回全景</p>
+      </aside>
+
+      <section id="planet-card" class="planet-card hidden" aria-live="polite">
+        <div>
+          <p id="planet-index" class="eyebrow"></p>
+          <h2><span id="planet-name"></span><small id="planet-english"></small></h2>
+          <p id="planet-type"></p>
+          <p id="planet-description"></p>
+        </div>
+        <button id="card-overview" type="button">返回全景</button>
+      </section>
+
+      <div id="cursor" class="gesture-cursor hidden"></div>
+
+      <section class="camera-panel">
+        <video id="camera-video" playsinline muted></video>
+        <div class="camera-overlay">
+          <strong id="gesture-name">未开启</strong>
+          <span id="gesture-confidence">等待授权</span>
+        </div>
+      </section>
+
+      <div id="message" class="message hidden"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

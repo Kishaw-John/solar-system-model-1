@@ -1,0 +1,294 @@
+:root {
+  color-scheme: dark;
+  --panel: rgba(7, 12, 22, 0.68);
+  --panel-strong: rgba(7, 12, 22, 0.84);
+  --line: rgba(185, 215, 255, 0.16);
+  --text: #f6fbff;
+  --muted: #9caec2;
+  --accent: #76d7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #02040b;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#solar-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#solar-canvas:active {
+  cursor: grabbing;
+}
+
+.hud {
+  position: fixed;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.36);
+}
+
+.hud-left {
+  left: 18px;
+  top: 18px;
+  width: min(330px, calc(100vw - 36px));
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-grid strong {
+  color: var(--text);
+  font-weight: 720;
+}
+
+.hud-actions {
+  right: 18px;
+  top: 18px;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(118, 215, 255, 0.14);
+  border-color: rgba(118, 215, 255, 0.32);
+}
+
+.help-panel {
+  left: 18px;
+  bottom: 18px;
+  width: min(390px, calc(100vw - 36px));
+  padding: 12px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.help-panel p {
+  margin: 4px 0;
+}
+
+.planet-card {
+  position: fixed;
+  right: 18px;
+  bottom: 174px;
+  width: min(360px, calc(100vw - 36px));
+  padding: 18px;
+  border: 1px solid rgba(118, 215, 255, 0.25);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.planet-card.hidden {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.planet-card .eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.planet-card h2 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 26px;
+}
+
+.planet-card h2 small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.planet-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.camera-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 250px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(4, 7, 14, 0.78);
+  box-shadow: 0 16px 54px rgba(0, 0, 0, 0.36);
+  transition: opacity 160ms ease;
+}
+
+.camera-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.72;
+}
+
+.camera-overlay {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.48);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.camera-overlay span {
+  color: var(--muted);
+}
+
+.gesture-cursor {
+  position: fixed;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 18px rgba(118, 215, 255, 0.8);
+  transition: opacity 120ms ease;
+}
+
+.message {
+  position: fixed;
+  left: 50%;
+  top: 18px;
+  max-width: min(620px, calc(100vw - 36px));
+  transform: translateX(-50%);
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  color: var(--text);
+  font-size: 14px;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.34);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .hud-actions {
+    left: 18px;
+    right: auto;
+    top: auto;
+    bottom: 132px;
+    flex-wrap: wrap;
+    width: min(430px, calc(100vw - 36px));
+  }
+
+  .help-panel {
+    display: none;
+  }
+
+  .camera-panel {
+    width: 150px;
+  }
+
+  .planet-card {
+    bottom: 18px;
+    right: 180px;
+    width: min(310px, calc(100vw - 198px));
+  }
+}
+
+@media (max-width: 620px) {
+  .hud-left {
+    left: 10px;
+    top: 10px;
+    padding: 12px;
+  }
+
+  .hud-actions {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+  }
+
+  .hud-actions button {
+    flex: 1 1 31%;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .camera-panel {
+    right: 10px;
+    bottom: 112px;
+    width: 122px;
+  }
+
+  .planet-card {
+    left: 10px;
+    right: 10px;
+    bottom: 188px;
+    width: auto;
+  }
+}
